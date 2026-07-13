@@ -1,0 +1,11 @@
+.env.*
+# WordPress specific
+src/*
+
+# Docker local overrides
+docker-compose.override.yml
+
+# OS/editor files
+.vscode/
+
+

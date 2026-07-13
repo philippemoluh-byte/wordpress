@@ -1,0 +1,54 @@
+services:
+  # WordPress stack with MySQL database and WordPress app
+
+  # 1) MySQL database service
+  db:
+    # MySQL image used
+    image: mysql:8.0
+    # Automatically restart container on crash/host restart
+    restart: always
+    # 2) Load database credentials from .env
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    # 3) Persistently store database data
+    volumes:
+      - db_data:/var/lib/mysql
+    # 4) Connect DB to internal WordPress network
+    networks:
+      - wp_network
+
+  # 5) WordPress application service
+  wordpress:
+    image: wordpress:latest        # Apache is already included - no external web server needed
+    restart: always
+    # 6) Port mapping: host port from .env -> container 80
+    ports:
+      - "${WORDPRESS_HOST_PORT}:80"     # WordPress is available at http://localhost:${WORDPRESS_HOST_PORT}
+    # 7) Start WordPress only after DB service is created
+    depends_on:
+      - db
+    # 8) Configure WordPress with DB connection settings
+    environment:
+      WORDPRESS_DB_HOST: ${DB_HOST}   # e.g. "db:3306" (container_name:port)
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+      WORDPRESS_DEBUG: ${DEBUG}        # Optional: enable debug mode
+    # 9) Persistent files + local development folder
+    volumes:
+      - wp_data:/var/www/html      # persistent WordPress files
+    # 10) Attach WordPress t the same internal network
+    networks:
+      - wp_network
+
+# 11) Named volumes for persistent data
+volumes:
+  db_data:
+  wp_data:
+
+# 12) Internal Docker network for service communication
+networks:
+  wp_network:
