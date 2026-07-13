@@ -40,8 +40,7 @@ services:
     # 9) Persistent files + local development folder
     volumes:
       - wp_data:/var/www/html      # persistent WordPress files
-      - ./src:/var/www/html/wp-content   # local access for themes/plugins
-    # 10) Attach WordPress to the same internal network
+    # 10) Attach WordPress t the same internal network
     networks:
       - wp_network
 

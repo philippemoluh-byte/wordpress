@@ -121,7 +121,6 @@ wordpress/
     |-- .env
     |-- .gitignore
     |-- docker-compose.yml
-    `-- src/
 ```
 
 Important files:
@@ -132,4 +131,3 @@ Important files:
 - `wordpress_app/.env`: Runtime configuration used by Docker Compose (database credentials, WordPress settings, host port).
 - `wordpress_app/docker-compose.yml`: Defines the WordPress and MySQL services, networks, and volumes.
 - `wordpress_app/.gitignore`: Prevents local/runtime files from being committed.
-- `wordpress_app/src/`: Local source/customization directory mounted into the WordPress container (themes, plugins, and content overrides).
